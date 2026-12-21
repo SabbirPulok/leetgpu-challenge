@@ -59,7 +59,12 @@ __global__ void blockScan(const float* __restrict__ input, float* __restrict__ o
         __syncthreads();
         if(thid < d)
         {
-            int ai = offset * (2 * thid + 1) - 1; 
+            // At the current tree level, each thread swaps between the right
+            // and left children of a pair of sibling nodes.  ai is the left
+            // index (2*thid+1) and bi is the right index (2*thid+2), both
+            // scaled by offset and shifted by -1.  Separate variables let the
+            // thread read the left value and then update both sibling nodes.
+            int ai = offset * (2 * thid + 1) - 1;
             int bi = offset * (2 * thid + 2) - 1;
 
             ai += CONFLICT_FREE_INDEX(ai);

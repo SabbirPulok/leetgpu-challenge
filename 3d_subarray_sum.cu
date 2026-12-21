@@ -1,7 +1,7 @@
 // Implement a program that computes the sum of a 3D subarray of 32-bit integers. 
-// You are given an input 3D array `input` of length `N x M x K`, and 
-// two depth indices `S_DEP` and `E_DEP` and two row indices `S_ROW` and `E_ROW` and 
-// two column indices `S_COL` and `E_COL`. `S_DEP`, `E_DEP`, `S_ROW`, `E_ROW`, `S_COL` and `E_COL` are inclusive, 0-based start and end indices — 
+// You are given an input 3D array `input` of length `N x M x K`, 
+// and two depth indices `S_DEP` and `E_DEP` and two row indices `S_ROW` and `E_ROW` and two column indices `S_COL` and 
+// `E_COL`. `S_DEP`, `E_DEP`, `S_ROW`, `E_ROW`, `S_COL` and `E_COL` are inclusive, 0-based start and end indices
 // compute the sum of `input[S_DEP..E_DEP][S_ROW..E_ROW][S_COL..E_COL]`.
 
 #include <cuda_runtime.h>
